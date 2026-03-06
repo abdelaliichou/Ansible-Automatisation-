@@ -1,0 +1,54 @@
+---
+# Tâche 2: Installation du Worker Node et jonction au cluster
+
+- name: Update apt cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install required packages
+  apt:
+    name:
+      - snapd
+      - snap
+    state: present
+
+- name: Ensure snapd is running
+  systemd:
+    name: snapd
+    state: started
+    enabled: yes
+
+- name: Install MicroK8s via snap
+  snap:
+    name: microk8s
+    classic: yes
+    channel: "{{ microk8s_channel }}"
+
+- name: Add user to microk8s group
+  user:
+    name: "{{ microk8s_user }}"
+    groups: microk8s
+    append: yes
+
+- name: Wait for MicroK8s to be ready
+  shell: microk8s status --wait-ready
+  changed_when: false
+  retries: 10
+  delay: 10
+
+- name: Check if already joined cluster
+  shell: microk8s kubectl get nodes
+  register: cluster_status
+  failed_when: false
+  changed_when: false
+
+- name: Join the MicroK8s cluster
+  shell: "{{ hostvars[groups['control_nodes'][0]]['microk8s_join_command'] }}"
+  when: cluster_status.rc != 0
+  register: join_result
+
+- name: Wait for node to join cluster
+  pause:
+    seconds: 30
+  when: join_result.changed

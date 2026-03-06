@@ -1,0 +1,11 @@
+---
+# MicroK8s version
+microk8s_channel: "1.28/stable"
+
+# User to run microk8s
+microk8s_user: "vagrant"
+
+# Addons to enable on control node
+microk8s_addons:
+  - dns
+  - hostpath-storage

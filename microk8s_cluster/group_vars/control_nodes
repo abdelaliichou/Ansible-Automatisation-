@@ -1,0 +1,3 @@
+---
+# Control node specific vars
+node_type: "control"

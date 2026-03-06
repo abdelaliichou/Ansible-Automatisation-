@@ -1,0 +1,12 @@
+[control_nodes]
+control ansible_host=192.168.56.141 ansible_user=vagrant ansible_ssh_private_key_file=/home/abdelali/.vagrant.d/insecure_private_keys/vagrant.key.rsa
+
+[worker_nodes]
+worker ansible_host=192.168.56.142 ansible_user=vagrant ansible_ssh_private_key_file=/home/abdelali/.vagrant.d/insecure_private_keys/vagrant.key.rsa
+
+[microk8s_cluster:children]
+control_nodes
+worker_nodes
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3

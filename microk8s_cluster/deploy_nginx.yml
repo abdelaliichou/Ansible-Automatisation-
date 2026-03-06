@@ -1,0 +1,54 @@
+---
+# Playbook pour déployer Nginx dans le cluster
+
+- name: Deploy Nginx to MicroK8s cluster
+  hosts: control_nodes
+  become: true
+  tasks:
+    - name: Install pip3
+      apt:
+        name: python3-pip
+        state: present
+        update_cache: yes
+
+    - name: Install kubernetes Python module
+      pip:
+        name: kubernetes
+        state: present
+
+    - name: Copy nginx deployment manifest
+      copy:
+        src: files/nginx-deployment.yaml
+        dest: /tmp/nginx-deployment.yaml
+
+    - name: Apply nginx deployment
+      shell: microk8s kubectl apply -f /tmp/nginx-deployment.yaml
+      register: deploy_result
+
+    - name: Display deployment result
+      debug:
+        msg: "{{ deploy_result.stdout_lines }}"
+
+    - name: Wait for nginx pods to be ready
+      shell: microk8s kubectl wait --for=condition=ready pod -l app=nginx --timeout=300s
+      register: wait_result
+      retries: 5
+      delay: 10
+
+    - name: Get pods status
+      shell: microk8s kubectl get pods -l app=nginx
+      register: pods_status
+      changed_when: false
+
+    - name: Display pods status
+      debug:
+        msg: "{{ pods_status.stdout_lines }}"
+
+    - name: Get service information
+      shell: microk8s kubectl get svc nginx-service
+      register: svc_info
+      changed_when: false
+
+    - name: Display service information
+      debug:
+        msg: "{{ svc_info.stdout_lines }}"

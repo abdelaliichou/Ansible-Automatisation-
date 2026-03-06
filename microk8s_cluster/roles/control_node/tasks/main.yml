@@ -1,0 +1,85 @@
+---
+# Tâche 1: Installation du Control Node MicroK8s
+
+- name: Update apt cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install required packages
+  apt:
+    name:
+      - snapd
+      - snap
+    state: present
+
+- name: Ensure snapd is running
+  systemd:
+    name: snapd
+    state: started
+    enabled: yes
+
+- name: Install MicroK8s via snap
+  snap:
+    name: microk8s
+    classic: yes
+    channel: "{{ microk8s_channel }}"
+  register: microk8s_install
+
+- name: Add user to microk8s group
+  user:
+    name: "{{ microk8s_user }}"
+    groups: microk8s
+    append: yes
+
+- name: Wait for MicroK8s to be ready
+  shell: microk8s status --wait-ready
+  changed_when: false
+  retries: 10
+  delay: 10
+  register: microk8s_status
+
+- name: Enable MicroK8s addons
+  shell: "microk8s enable {{ item }}"
+  loop: "{{ microk8s_addons }}"
+  register: addon_result
+  changed_when: "'Enabling' in addon_result.stdout"
+
+- name: Create .kube directory for vagrant user
+  file:
+    path: /home/{{ microk8s_user }}/.kube
+    state: directory
+    owner: "{{ microk8s_user }}"
+    group: "{{ microk8s_user }}"
+    mode: '0755'
+
+- name: Generate kubeconfig
+  shell: microk8s config > /home/{{ microk8s_user }}/.kube/config
+  args:
+    creates: /home/{{ microk8s_user }}/.kube/config
+
+- name: Set kubeconfig ownership
+  file:
+    path: /home/{{ microk8s_user }}/.kube/config
+    owner: "{{ microk8s_user }}"
+    group: "{{ microk8s_user }}"
+    mode: '0600'
+
+- name: Create kubectl alias
+  lineinfile:
+    path: /home/{{ microk8s_user }}/.bashrc
+    line: "alias kubectl='microk8s kubectl'"
+    create: yes
+
+- name: Generate join token for worker nodes
+  shell: microk8s add-node --token-ttl 3600 | grep "microk8s join" | head -1
+  register: join_command
+  changed_when: false
+
+- name: Save join command
+  set_fact:
+    microk8s_join_command: "{{ join_command.stdout }}"
+
+- name: Display join command
+  debug:
+    msg: "Worker nodes should run: {{ microk8s_join_command }}"

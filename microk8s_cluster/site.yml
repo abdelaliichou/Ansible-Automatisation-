@@ -1,0 +1,31 @@
+---
+# Playbook principal pour déployer un cluster MicroK8s
+
+- name: Deploy MicroK8s Control Node
+  hosts: control_nodes
+  become: true
+  roles:
+    - control_node
+
+- name: Deploy MicroK8s Worker Node
+  hosts: worker_nodes
+  become: true
+  roles:
+    - worker_node
+
+- name: Verify cluster status
+  hosts: control_nodes
+  become: true
+  tasks:
+    - name: Wait for cluster to stabilize
+      pause:
+        seconds: 30
+
+    - name: Get cluster nodes
+      shell: microk8s kubectl get nodes
+      register: nodes_output
+      changed_when: false
+
+    - name: Display cluster nodes
+      debug:
+        msg: "{{ nodes_output.stdout_lines }}"

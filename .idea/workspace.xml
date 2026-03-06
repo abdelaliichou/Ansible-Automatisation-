@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="03a24b45-9d7c-42ff-bb93-a4520367b3ad" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-23-34.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-30-11.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-36-47.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-39-17.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-39-31.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-59-11.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-04 20-59-46.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 00-08-56.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 00-14-54.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 00-17-06.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 01-46-14.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 01-51-37.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 02-01-38.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 02-01-43.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 13-54-13.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 14-39-39.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 14-50-57.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 14-57-10.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documenation screenshoots/Screenshot from 2026-02-05 14-59-58.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;aichou&quot;,
+      &quot;fullname&quot;: &quot;Ichou Abdelali&quot;
+    }
+  }
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://gitlab2.istic.univ-rennes1.fr/tlc_2025_ichou_abdelali/tp-2-ichou-abdelali.git&quot;,
+    &quot;second&quot;: &quot;1afad96a-daee-4c76-bd73-b82a10e5af76&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="39DSiFo2cardugLkCafivSxbOmm" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/abdelali/Desktop/rennesStudies/TLC/TPS/tp-2-ichou-abdelali/Documenation screenshoots",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Documenation screenshoots" />
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="03a24b45-9d7c-42ff-bb93-a4520367b3ad" name="Changes" comment="" />
+      <created>1770229276787</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1770229276787</updated>
+      <workItem from="1770229278687" duration="17000" />
+    </task>
+    <servers />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="Vagrantfile" />
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.cfg" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
